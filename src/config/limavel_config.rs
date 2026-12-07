@@ -20,6 +20,8 @@ pub struct LimavelConfig {
     pub keys: Vec<String>,
     pub folders: Vec<FolderMap>,
     pub sites: Vec<SiteMap>,
+    #[serde(default = "default_webserver")]
+    pub webserver: String,
     pub databases: Vec<String>,
     pub database: DatabaseConfig,
     pub features: Features,
@@ -97,6 +99,10 @@ fn looks_like_limavel_config(content: &str) -> bool {
 
 fn default_nodejs() -> String {
     "24".to_string()
+}
+
+fn default_webserver() -> String {
+    "nginx".to_string()
 }
 
 impl LimavelConfig {
@@ -255,6 +261,7 @@ mod tests {
         assert_eq!(config.databases, vec!["limavel"]);
         assert_eq!(config.sites.len(), 1);
         assert_eq!(config.sites[0].php, "8.3");
+        assert_eq!(config.webserver, "nginx");
         assert!(config.features.ohmyzsh);
         assert!(!config.features.webdriver);
         assert_eq!(config.ports.len(), 2);
@@ -285,6 +292,7 @@ ports: []
         let config: LimavelConfig = serde_yml::from_str(yaml).unwrap();
         assert_eq!(config.disk, 50);
         assert_eq!(config.nodejs, "24");
+        assert_eq!(config.webserver, "nginx");
         assert!(config.bootstrap.is_none());
         assert!(config.playbooks.is_none());
         assert!(config.features.extra.is_empty());
