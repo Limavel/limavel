@@ -14,6 +14,7 @@ struct AnsibleVars {
     ssh_public_key: String,
     sites: Vec<AnsibleSite>,
     php_versions: Vec<String>,
+    webserver: String,
     db_type: String,
     db_version: String,
     db_password: String,
@@ -56,6 +57,7 @@ pub fn provision(name: &str, config: &LimavelConfig) -> Result<()> {
             })
             .collect(),
         php_versions: config.php_versions(),
+        webserver: config.webserver.clone(),
         db_type: config.database.db_type.clone(),
         db_version: config.database.version.clone(),
         db_password: config.database.password.clone(),

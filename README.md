@@ -120,5 +120,11 @@ Yes.
 - Why sometimes the guest IP changes?
 The guest ip is assigned by the virtualization framework, and it can change everytime that a virtual machine boots, but it's possible to get the guest ip running the `limavel status` command.
 
+- Can I use Apache or FrankenPHP instead of Nginx?
+Yes, set `webserver` in the configuration file to `nginx`, `apache`, `frankenphp` (classic mode), `frankenphp_worker` (worker mode) or `none` (no webserver) and run `limavel provision`. FrankenPHP serves all sites with one PHP version, and worker mode requires [Laravel Octane](https://laravel.com/docs/octane) in the project. After editing code on macOS, run `reload-workers` inside the virtual machine to restart the workers.
+
+- Do file watchers like Vite see the changes made on macOS?
+Yes, with Lima 2.1 or newer, as long as your editor saves files in place. Editors that save through a temporary file (like PhpStorm's "safe write") are not detected.
+
 - Can I use Limavel with non-Laravel projects?
 Yes, despite that Limavel is oriented to Laravel development, you can use it with any project. You can customize the Ansible playbooks to install the software you need.
