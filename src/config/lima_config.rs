@@ -123,8 +123,7 @@ impl LimaConfig {
             disk: format!("{}GiB", config.disk),
             mount_type: "virtiofs".to_string(),
             mounts,
-            // Forward host file changes to the guest so watchers (Vite, FrankenPHP workers) see them
-            mount_inotify: true,
+            mount_inotify: false,
             networks: vec![LimaNetwork { vz_nat: true }],
             port_forwards,
             ssh: LimaSsh {
@@ -234,7 +233,7 @@ mod tests {
             .unwrap();
         assert!(yaml.contains("vmType: vz"));
         assert!(yaml.contains("mountPoint: /home/limavel/myproject"));
-        assert!(yaml.contains("mountInotify: true"));
+        assert!(yaml.contains("mountInotify: false"));
         assert!(yaml.contains("portForwards:"));
         assert!(yaml.contains("vzNAT: true"));
         assert!(yaml.contains("loadDotSSHPubKeys: true"));
